@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-fan-control CLI — hwmon fan control.
 //!
 //!   fanctl list                 Fans + temps across hwmon chips

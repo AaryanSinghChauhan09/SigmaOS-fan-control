@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-fan-control: real fan control via hwmon sysfs.
 //!
 //! Linux exposes fans and PWM controls under
