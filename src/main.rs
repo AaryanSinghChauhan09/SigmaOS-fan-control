@@ -21,9 +21,7 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-fan-control <command>\n\
+const USAGE: &str = "usage: sigmaos-fan-control <command>\n\
          \n\
          commands:\n\
          \x20 list\n\
@@ -31,9 +29,16 @@ fn usage() -> ! {
          \x20 set FAN PCT\n\
          \x20 mode FAN MODE\n\
          \x20 temps\n\
-         \x20 watch [SEC]"
-    );
+         \x20 watch [SEC]";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn fan_label(f: &fan_control::Fan) -> String {
@@ -71,7 +76,7 @@ fn print_fan(f: &fan_control::Fan) {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() || args[0] == "-h" || args[0] == "--help" {
-        usage();
+        help();
     }
     match args[0].as_str() {
         "list" => {
