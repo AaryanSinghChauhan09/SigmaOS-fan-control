@@ -1,6 +1,6 @@
 ---
 name: sigmaos-fan-control-maintenance
-description: Maintain SigmaOS-fan-control (system): Fan Control
+description: "Maintain SigmaOS-fan-control (system): Fan Control"
 ---
 
 # SigmaOS-fan-control Maintenance & Parity Skill
