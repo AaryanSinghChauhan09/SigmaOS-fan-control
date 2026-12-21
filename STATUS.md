@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Fan Control
+- **Description:** real fan control via hwmon sysfs
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-fan-control` · Version `0.1.0` · Kind `hardware` · Category `Hardware`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
