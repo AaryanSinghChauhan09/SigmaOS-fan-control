@@ -7,7 +7,7 @@ description = "real fan control via hwmon sysfs"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-fan-control"]
 depends_on = []
 
 [maturity]
