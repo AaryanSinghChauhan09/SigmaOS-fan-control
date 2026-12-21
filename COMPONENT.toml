@@ -3,7 +3,7 @@ name = "SigmaOS-fan-control"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Fan Control"
+description = "Fan control — SigmaOS component"
 upstream = []
 
 [contract]
