@@ -1,6 +1,6 @@
 # SigmaOS-fan-control
 
-- **Description:** Fan Control
+- **Description:** Fan control — SigmaOS component
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~541 non-empty LOC
 - **Tests:** `tests/` present
