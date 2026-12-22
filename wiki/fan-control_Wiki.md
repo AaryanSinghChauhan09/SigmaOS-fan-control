@@ -4,7 +4,7 @@ Fan Control
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-fan-control`
 - **Maturity:** Implemented
 - **Language:** rust
 
