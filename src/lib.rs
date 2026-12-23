@@ -311,6 +311,11 @@ pub fn find_fan(spec: &str) -> Result<Fan, FanError> {
 mod tests {
     use super::*;
 
+    use std::sync::Mutex;
+
+    // Tests mutate process env vars; serialize them.
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
+
     fn fixture() -> PathBuf {
         let root = std::env::temp_dir().join(format!("sigmaos-fan-{}", std::process::id()));
         let hw = root.join("class/hwmon/hwmon0");
@@ -328,6 +333,7 @@ mod tests {
 
     #[test]
     fn test_enumerate_fixture() {
+        let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let root = fixture();
         std::env::set_var("SIGMAOS_SYSFS_ROOT", &root);
         let fans = fans();
@@ -350,6 +356,7 @@ mod tests {
 
     #[test]
     fn test_find_fan_missing() {
+        let _g = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let d = std::env::temp_dir().join(format!("sigmaos-fan-empty-{}", std::process::id()));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(d.join("class/hwmon")).unwrap();
